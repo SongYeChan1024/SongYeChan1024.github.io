@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050810">
+  <title>송예찬 · Kasil — 기획을 플레이로</title>
+  <meta name="description" content="기획과 구현 사이의 간극을 좁히는 게임 기획자 송예찬. 배움과 일, 팀 프로젝트와 개인 개발을 잇는 포트폴리오입니다.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/Galmuri11.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(sessionStorage.getItem('kasil-intro')!=='seen')document.documentElement.classList.add('booting')}catch{}setTimeout(()=>{if(!window.__portfolioReady)document.documentElement.classList.remove('booting')},12000);</script>
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="boot-screen" id="boot-screen" aria-label="포트폴리오 로딩"><div class="boot-inner"><p class="boot-kicker">KASIL / LOADING</p><div class="runner-scene" aria-hidden="true"><div class="runner-trail"></div><div class="pixel-runner"></div><div class="runner-ground"></div></div><h2>열심히 달리는 중<span class="loading-dots" aria-hidden="true">...</span></h2><div class="boot-track" role="progressbar" aria-label="인트로 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="boot-progress"><div id="boot-fill"></div></div><div class="boot-status"><span id="boot-label">LOADING</span><span id="boot-percent">0%</span></div></div></div>
+  <a class="skip-link" href="#journey">연표로 바로 가기</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Kasil 포트폴리오 처음으로"><span class="logo-pixel" aria-hidden="true">K</span>KASIL<span class="wordmark-sub"> / PORTFOLIO</span></a>
+    <nav aria-label="주요 메뉴"><a href="#journey">나의 여정</a><a href="#projects">프로젝트</a><a href="https://songyechan1024.github.io/Kasil_DevLog/" target="_blank" rel="noopener noreferrer">개발 기록</a></nav>
+  </header>
+  <main id="top">
+    <section class="profile-section" aria-labelledby="hero-title">
+      <div class="profile-stage" id="profile-stage">
+      <div class="profile-main"><div class="status-bar"><span>PLAYER STATUS</span><span>01 / KASIL</span></div>
+        <div class="portrait-wrap"><div class="portrait-top"><span>PLAYER PROFILE</span><span>01</span></div><img id="portrait" src="assets/images/profile.jpg" alt="송예찬의 프로필 사진" width="480" height="640" fetchpriority="high"><div class="portrait-bottom">KASIL / SONG YECHAN</div></div>
+        <div class="profile-copy"><p class="eyebrow">GAME DESIGNER & DEVELOPER</p><h1 id="hero-title">송예찬<span>SONG YECHAN · KASIL</span></h1><p class="profile-intro">기획과 구현 사이의 간극을 좁히는<br>게임 기획자입니다.</p><dl class="profile-facts"><div><dt>BIRTH</dt><dd>1994.10.24</dd></div><div><dt>FOCUS</dt><dd>게임 기획 · 콘텐츠 기획 · PM</dd></div><div><dt>NOW</dt><dd>NCAI 과정 수강 중</dd></div></dl><section class="skills-panel" aria-labelledby="skills-title"><div class="skills-heading"><h2 id="skills-title">Skills</h2></div><div id="skills-grid" class="skills-grid"></div><button id="skills-guide" type="button">5단계 기준과 근거 보기 ↗</button></section><div class="hero-actions"><a class="pixel-button primary" href="#journey">나의 이야기 보기</a><a class="pixel-button" href="#projects">프로젝트 바로 보기</a></div><div class="profile-links"><a href="https://github.com/SongYeChan1024" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://songyechan1024.github.io/Kasil_DevLog/" target="_blank" rel="noopener noreferrer">Devlog</a></div></div>
+      </div>
+      <div class="morph-portrait" id="morph-portrait" aria-hidden="true"><div class="morph-caption">PLAYER PROFILE</div><img class="morph-photo" src="assets/images/profile.jpg" alt=""><img class="morph-character" src="assets/images/kasil-idle-v2.png" alt=""><span class="morph-caption bottom">KASIL</span></div>
+      <div class="morph-spine" aria-hidden="true"></div>
+      <div class="morph-title"><p class="eyebrow">My TimeLine</p><h2 id="journey-title">나의 타임라인</h2><span>1994 — NOW</span></div>
+      <a class="profile-scroll" href="#journey"><span>SCROLL TO CONTINUE</span><span class="pixel-chevron" aria-hidden="true"></span></a>
+      </div>
+    </section>
+    <section class="journey section-shell" id="journey" aria-labelledby="journey-title">
+      <div id="timeline" class="timeline">
+        <article class="timeline-entry"><div class="entry-date">1994</div><div class="entry-dot"></div><div class="entry-box"><span class="entry-kind">START</span><h3>이야기의 시작</h3><p>송예찬 · 1994년 출생</p></div></article>
+        <article class="timeline-entry"><div class="entry-date">2010–2013</div><div class="entry-dot"></div><div class="entry-box"><span class="entry-kind">EDUCATION</span><h3>부산중앙고등학교</h3><p>재학 및 졸업</p></div></article>
+      </div>
+    </section>
+    <section class="projects section-shell" id="projects" aria-labelledby="projects-title"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2 id="projects-title">플레이로 남긴 것들.</h2></div><p>팀에서 맡은 역할과 직접 만든 시스템을 확인하세요.</p></div><div id="project-grid" class="project-grid"></div></section>
+    <section class="closing section-shell"><p class="eyebrow">CONTINUE?</p><h2>다음 경험을<br><span>함께 만들고 싶습니다.</span></h2><p>게임 기획 · 콘텐츠 기획 · 프로젝트 매니지먼트</p><div class="closing-links"><a class="pixel-button primary" href="https://github.com/SongYeChan1024" target="_blank" rel="noopener noreferrer">GitHub</a><a class="pixel-button" href="https://songyechan1024.github.io/Kasil_DevLog/" target="_blank" rel="noopener noreferrer">개발 블로그</a></div></section>
+  </main>
+  <footer class="site-footer"><span>© 2026 송예찬 · KASIL</span><a href="#top">처음으로</a><span>DESIGNED IN PIXELS. BUILT WITH INTENT.</span></footer>
+  <div id="timeline-walker" class="timeline-walker" aria-hidden="true"><div class="walker-shadow"></div><div class="walker-sprite"></div><span>KASIL</span></div>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-bar"><span>프로젝트 개요</span><button type="button" id="dialog-close" aria-label="프로젝트 상세 닫기">닫기 <kbd>ESC</kbd></button></div><div id="dialog-content"></div></dialog>
+  <noscript><p class="noscript-note">프로젝트 상세 보기는 JavaScript가 필요합니다. GitHub와 개발 블로그에서 작업 기록을 확인할 수 있습니다.</p></noscript>
+</body>
+</html>
