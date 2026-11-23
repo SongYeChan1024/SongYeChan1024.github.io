@@ -107,3 +107,88 @@ dialog.is-closing::backdrop{animation:backdrop-disappear .22s ease both}
 @keyframes backdrop-disappear{from{opacity:1}to{opacity:0}}
 @media(max-width:650px){.work-card{display:flex;padding:25px 23px}.entry-box.project-box .project-button{padding:25px 22px}.entry-date small{font-size:12px}.click-bubble{font-size:12px;right:10px;top:-20px;padding:11px 20px}.boot-inner h2{font-size:19px}.journey{padding-top:0}}
 @media(prefers-reduced-motion:reduce){.pixel-runner,.runner-ground,.runner-trail{animation:none}.runner-trail{display:none}dialog[open],dialog[open]::backdrop,dialog[open] #dialog-content{animation:none}.click-bubble{transition:none}}
+
+.role-line {
+  display: block;
+  margin-top: .8rem;
+  color: #cee1ff;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.role-line b { margin-right: .45rem; color: var(--bright); }
+.project-views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: .4rem;
+  margin: 1.3rem 0;
+}
+.project-views > * {
+  display: grid;
+  place-items: center;
+  padding: .65rem .85rem;
+  min-height: 44px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: #c9daf5;
+  font: 14px/1.4 var(--pixel);
+  text-align: center;
+}
+.project-views > .repo-link { display: flex; justify-content: center; gap: .25rem; }
+.dialog-intro, .personal-section, .code-context, .code-case summary, .code-flow p, .project-views > * {
+  word-break: keep-all;
+}
+.project-views [aria-pressed="true"] { color: #eff5ff; background: #193360; border-color: var(--bright); }
+.project-views > :hover, .code-case summary:hover { color: #fff; border-color: var(--bright); }
+.personal-section { margin-top: 1rem; }
+.personal-section .personal-work { color: var(--ink); }
+.team-scope { border-left: 2px solid #4271aa; padding-left: .85rem; }
+.team-scope strong { color: #b7d4ff; }
+.code-context { color: #bbcee8; line-height: 1.7; margin: 1rem 0; }
+.code-case {
+  margin: .8rem 0;
+  border: 1px solid var(--border);
+  background: #0b1525;
+}
+.code-case summary {
+  padding: 1rem 1.2rem;
+  color: #d7e7ff;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.code-case summary::marker { color: var(--bright); }
+.code-flow {
+  margin: 0;
+  padding: .3rem 1.1rem .4rem 3.1rem;
+}
+.code-flow li { padding: 0 0 1rem .35rem; }
+.code-flow li + li { border-top: 1px solid var(--border); padding-top: 1rem; }
+.code-flow li::marker { color: var(--bright); font: 14px var(--pixel); }
+.code-flow h4 { font-size: 1rem; margin: 0; color: #e4efff; }
+.code-flow p { margin: .25rem 0 .65rem; color: #bfcfe4; }
+.code-flow pre {
+  padding: .75rem .9rem;
+  margin: .4rem 0;
+  border-left: 2px solid #739ee8;
+  background: #060d18;
+  color: #d7e9ff;
+  font: .86rem/1.65 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.source-link { color: #a5c9ff; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 520px) {
+  .project-views { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, 1.15fr); }
+  .project-views > * { padding: .5rem .2rem; font: 700 .8rem/1.5 var(--body); }
+  .repo-link span[aria-hidden] { display: none; }
+  .code-case summary { padding: .8rem; }
+  .code-flow { padding-left: 2.1rem; padding-right: .65rem; }
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html { --site-cursor: url('assets/images/cursor-arrow.png') 2 2, auto; }
+  body, dialog { cursor: var(--site-cursor); }
+  a[href], button:not(:disabled), summary, .work-card, .project-button {
+    cursor: url('assets/images/cursor-hand.png') 10 2, pointer;
+  }
+  pre, code, input[type="text"], textarea, [contenteditable="true"] { cursor: text; }
+}

@@ -16,6 +16,7 @@ window.PORTFOLIO = {
       image: 'assets/images/darkdock.png', imageAlt: 'DarkDock의 경비견과 제한된 시야를 보여 주는 팀 발표 표지',
       intro: '제한된 시야 속에서 적의 추적을 피하고, 아이템으로 대응하며 탈출 경로를 찾는 2.5D 공포 어드벤처.',
       role: 'Enemy AI · 레벨 디자인 · 아이템 · QA', stack: 'Unity · C# · FSM · NavMesh',
+      myWork: '소음탄을 던지면 경비견이 소리가 난 곳으로 이동하도록 만들고, 이 틈을 이용해 통과할 길목을 세 스테이지에 배치했습니다.',
       goal: '적의 위협, 대응 아이템, 안전 구간을 하나의 공간 압박 경험으로 연결했습니다.',
       contributions: ['경비견의 순찰·추적·공격·피격 상태와 천장 매복 적의 동작 구현', '세 스테이지의 흐름, 적 배치, NavMesh와 충돌 조정', '소음탄·조명탄·에너지 드링크와 2슬롯 획득·선택·교체 흐름 구현'],
       result: '공격 중 이동하는 문제는 행동 우선순위를 정리해 보수하고, 오일 방울과 웅덩이의 생성·소멸 책임을 나눴습니다.',
@@ -28,6 +29,7 @@ window.PORTFOLIO = {
       intro:'AI NPC와 대화하고 퍼즐을 해결하며 흩어진 기억을 복원하는 3D 퍼즐 어드벤처.',
       playNotice:'개발 당시 Helpy AI와 연동한 NPC 대화를 구현했습니다. 현재 Helpy AI 연결이 끊겨 AI 대화 기능은 이용할 수 없습니다. 당시 동작은 플레이 영상에서 확인할 수 있습니다.',
       role:'에피소드 3 · 사운드 시스템 · 결과/저장 연동', stack:'Unity · C# · JSON · AudioMixer',
+      myWork:'에피소드 3의 로비와 퍼즐 세 구간을 연결했습니다. 각 구간의 힌트·태그·점수를 결과로 모으고, 씬을 옮기면 그 장소의 배경음과 환경음이 재생되게 했습니다.',
       goal:'대화·퍼즐·결과·컷씬·사운드를 하나의 기억 복원 흐름으로 연결했습니다.',
       contributions:['에피소드 3 로비와 세 스테이지의 진행·목표·출구·컷씬 연결','SoundManager와 씬별 SoundProfile, BGM·Ambient·UI·SFX 경로 구성','점수·태그·힌트 누적과 SaveManager, 기억 복원 결과 및 엔딩 판정 연동'],
       result:'이미지와 텍스트 컷씬의 종료 조건을 분리해 입력이 먼저 풀리는 문제를 고쳤습니다. 사운드 재생 책임과 볼륨 저장 기준도 정리했습니다.',
@@ -50,6 +52,7 @@ window.PORTFOLIO = {
       image:'assets/images/lucid-diver.png',imageAlt:'침몽도시 루시드 다이버의 로비 화면',
       intro:'서브컬처 캐릭터와 전투·파밍·탈출의 순환을 결합한 아이소메트릭 PvE 익스트랙션 게임.',
       role:'PM · 꿈식자 기획/Enemy AI · 튜토리얼 런타임',stack:'Unity · FSM · NavMesh · JSON · Addressables',
+      myWork:'PM으로 시연에 필요한 기능의 우선순위를 정했습니다. 꿈식자가 소리를 조사하다 막히면 복귀하는 행동을 보수하고, 팀이 기획한 튜토리얼을 실제 전투 이벤트와 안내 UI에 연결했습니다.',
       goal:'꿈식자를 세계관 속 포식자로 설정하고, 이동 경로와 길목을 압박하는 행동으로 구체화했습니다.',
       contributions:['꿈식자 컨셉과 순찰·감지·조사·추적·공격·재탐색·복귀 흐름 설계 및 구현','마일스톤·일정·우선순위·이월 항목과 개발일지 기반의 PM 업무지도 구성','전달받은 튜토리얼 기획을 안내 데이터·입력 제한·완료 판정·UI와 연결'],
       result:'조사 좌표의 이동 가능성 보정과 제한 시간, 군집 접근 분산을 보수했습니다. 전투·파밍·탈출과 결과 정산을 연결한 최종 시연 빌드에 참여했습니다.',
@@ -70,6 +73,7 @@ window.PORTFOLIO = {
       id:'dob',title:'다녀왔어: 층계참 식당',type:'TEAM PROJECT',date:'2026.10 – 진행 중',year:'2026',month:'10 — NOW',
       intro:'손님의 상태를 읽고 안전한 귀환을 위해 요리하는 식당 경영 게임.',
       role:'기획 / PM',stack:'게임 규칙 · 데이터 · 대사 · 플레이 검증',
+      myWork:'첫날 손님 세 명의 단서 대사와 시험 데이터를 작성했습니다. 팀이 귀환 판정을 검수할 수 있도록 손님별 위험, 요리와 양념 조합, 예상 결과를 한 표에 정리했습니다.',
       goal:'손님의 상태와 요리 선택, 귀환의 결과가 연결되는 식당 경영 경험을 기획합니다.',
       contributions:['게임 규칙·수치·데이터 입력·대사 원고 정리','일정·우선순위·완료 기준과 플레이 테스트 관리','팀이 구현하고 확인할 수 있는 명세·데이터 전달'],
       result:'4인 팀에서 Unity 제작을 진행 중입니다. 개발·아트와 기획/PM의 책임을 나누고 검증 기준을 공유합니다.',
@@ -126,6 +130,8 @@ window.PORTFOLIO = {
       {kind:'document',title:'초기 구상 — 지구-164991 v0.4',format:'DOCX · 1.5 MB',note:'프로젝트 정식 시작 이전의 원안입니다. 현재 기획과 내용·범위가 다릅니다.',url:'assets/docs/earth-164991-blueprint-awakeners-main-plan-v0.4.docx'}
     ],
     'dob': [
+      {kind:'document',title:'첫날 손님 세 명의 해법과 시험 데이터',format:'GitHub · 송예찬 작성',note:'손님별 조건, 권장 요리와 예상 귀환 결과를 정리한 기획 초안입니다.',url:'https://github.com/SongYeChan1024/Project_DOB/blob/404007a405c408ba8cf1754566fa690639b625a1/Docs/기획/FirstGuestsData.md'},
+      {kind:'document',title:'관찰 단서와 주문 대사 원고',format:'GitHub · 송예찬 작성',note:'플레이어가 손님의 말에서 위험을 추론하도록 쓴 첫날 안내와 대사입니다.',url:'https://github.com/SongYeChan1024/Project_DOB/blob/404007a405c408ba8cf1754566fa690639b625a1/Docs/기획/FirstGuestsScript.md'},
       {kind:'document',title:'메인 기획서',format:'GitHub · 팀 자료',note:'진행 중인 게임의 규칙과 기획 범위를 정리한 팀 문서입니다.',url:'https://github.com/SongYeChan1024/Project_DOB/blob/main/Docs/기획/MainPlanning.md'}
     ],
     'after-seconds': [

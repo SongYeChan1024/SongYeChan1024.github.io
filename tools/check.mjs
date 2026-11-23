@@ -7,6 +7,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const source=await readFile(path.join(root,'content.js'),'utf8');
 const context={window:{}};
 vm.runInNewContext(source,context);
+vm.runInNewContext(await readFile(path.join(root,'implementation.js'),'utf8'),context);
 const data=context.window.PORTFOLIO;
 const ids=new Set();
 assert.equal(data.skillScale.length,5);
@@ -26,6 +27,28 @@ for(const p of data.projects){
   if(p.image){assert(p.image.startsWith('assets/images/'));await access(path.join(root,p.image));assert(p.imageAlt);}
 }
 const eventIds=new Set();
+for (const [id, guide] of Object.entries(data.implementations)) {
+  assert(ids.has(id) && guide.cases.length, 'Missing project or implementation cases: '+id);
+  const repo = new URL(guide.repository);
+  assert.equal(repo.origin, 'https://github.com');
+  for (const example of guide.cases) {
+    assert(example.title && example.steps.length >= 2, 'Incomplete implementation flow: '+id);
+    for (const step of example.steps) {
+      const url = new URL(step.url);
+      assert(step.title && step.body && step.file, 'Missing source description: '+id);
+      assert(Number.isInteger(step.start) && Number.isInteger(step.end) && step.start > 0 && step.end >= step.start);
+      assert.equal(url.origin, repo.origin);
+      assert(url.pathname.startsWith(repo.pathname+'/blob/') && /\/blob\/[a-f0-9]{40}\//.test(url.pathname));
+      assert.equal(decodeURIComponent(url.pathname).split('/').pop(), step.file);
+      assert.equal(url.hash, '#L'+step.start+(step.end > step.start ? '-L'+step.end : ''));
+      if (step.code) assert.equal(step.code.split('\n').length, step.end-step.start+1);
+      else assert(guide.label && step.file.endsWith('.md'), 'Missing code excerpt: '+id);
+    }
+  }
+}
+for (const project of data.projects.filter(project=>project.type === 'TEAM PROJECT')) {
+  assert(project.myWork && data.implementations[project.id], 'Team project needs individual work and sources: '+project.id);
+}
 for(const [id,resources] of Object.entries(data.resources||{})){
   assert(ids.has(id),'Resources refer to a missing project');
   for(const item of resources){

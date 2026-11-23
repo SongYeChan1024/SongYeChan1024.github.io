@@ -61,13 +61,17 @@ timeline.innerHTML=data.timeline.map(item=>{
   const entry=project||item;
   const title=entry.title, year=entry.year, date=entry.month||entry.date||'';
   const body=project
-    ? '<button class="project-button" type="button" data-project="'+entry.id+'" aria-haspopup="dialog" aria-label="'+escapeHtml(title)+' 프로젝트 개요 열기"><span class="entry-kind">'+escapeHtml(entry.type)+(entry.course?' / ELICE':'')+'</span><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(entry.intro)+'</p>'+clickHint+'</button>'
+    ? '<button class="project-button" type="button" data-project="'+entry.id+'" aria-haspopup="dialog" aria-label="'+escapeHtml(title)+' 프로젝트 개요 열기"><span class="entry-kind">'+escapeHtml(entry.type)+(entry.course?' / ELICE':'')+'</span><h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(entry.intro)+'</p>'+roleLine(project)+clickHint+'</button>'
     : '<span class="entry-kind">'+escapeHtml(entry.kind)+'</span>'+(entry.current?'<span class="now-tag">현재 수강 중</span>':'')+'<h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(entry.text)+'</p>';
   return '<article id="event-'+entry.id+'" class="timeline-entry"><div class="entry-date'+(item.datePending?' date-pending':'')+'">'+escapeHtml(year)+(date?'<small>'+escapeHtml(date)+'</small>':'')+'</div><div class="entry-dot" aria-hidden="true"></div><div class="entry-box'+(project?' project-box':'')+(entry.course&&!project?' course':'')+'">'+body+'</div></article>';
 }).join('');
-document.getElementById('project-grid').innerHTML=data.featured.map(id=>{
+function roleLine(project) {
+  return '<span class="role-line"><b>내 역할</b> '+escapeHtml(project.role)+'</span>';
+}
+const projectOrder = [...data.featured, ...data.projects.map(p=>p.id).filter(id=>!data.featured.includes(id))];
+document.getElementById('project-grid').innerHTML=projectOrder.map(id=>{
   const p=byId.get(id);
-  return '<button type="button" class="work-card" data-project="'+p.id+'" aria-haspopup="dialog" aria-label="'+escapeHtml(p.title)+' 프로젝트 개요 열기"><span class="entry-kind">'+escapeHtml(p.type)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.role)+'</p>'+clickHint+'</button>';
+  return '<button type="button" class="work-card" data-project="'+p.id+'" aria-haspopup="dialog" aria-label="'+escapeHtml(p.title)+' 프로젝트 개요 열기"><span class="entry-kind">'+escapeHtml(p.type)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.intro)+'</p>'+roleLine(p)+clickHint+'</button>';
 }).join('');
 const dialog=document.getElementById('project-dialog');
 const dialogContent=document.getElementById('dialog-content');
@@ -83,6 +87,7 @@ function projectResources(id){
 function openSkills(id,button){
   const skills=id?data.skills.filter(skill=>skill.id===id):data.skills;
   if(!skills.length)return;
+  document.getElementById('dialog-caption').textContent='스킬 상세';
   clearTimeout(dialogCloseTimer);dialog.classList.remove('is-closing');if(!dialog.open)opener=button||document.activeElement;
   dialogContent.innerHTML='<p class="dialog-kicker">PLAYER STATUS / SKILLS</p><h2 id="dialog-title" class="dialog-title">'+(id?escapeHtml(skills[0].name):'Skills')+' 활용 수준</h2><p class="dialog-intro">프로젝트와 작업 기록에서 확인되는 활용 경험을 다섯 단계로 정리했습니다.</p><ol class="skill-scale">'+data.skillScale.map((label,i)=>'<li><b>'+String(i+1)+'</b> '+escapeHtml(label)+'</li>').join('')+'</ol>'+skills.map(skill=>'<section class="dialog-section"><h3>'+escapeHtml(skill.name)+' · '+skill.level+'/5</h3>'+skillCells(skill.level)+'<ul>'+skill.evidence.map(item=>'<li>'+escapeHtml(item)+'</li>').join('')+'</ul><p class="skill-next">'+escapeHtml(skill.next)+'</p>'+skillWorks(skill)+(skill.project?'<button class="pixel-button" type="button" data-project="'+skill.project+'">관련 프로젝트 보기 ↗</button>':'')+'</section>').join('');
   if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.getElementById('dialog-close').focus();
@@ -91,15 +96,78 @@ function skillWorks(skill){
   if(!skill.works?.length)return '';
   return '<div class="skill-work-grid">'+skill.works.map(work=>'<figure class="skill-work"><img src="'+escapeHtml(work.image)+'" alt="'+escapeHtml(work.alt)+'" width="960" height="540" loading="lazy" decoding="async"><figcaption><span class="entry-kind">CLASS PRACTICE / '+escapeHtml(work.date)+'</span><h4>'+escapeHtml(work.title)+'</h4><p>'+escapeHtml(work.note)+'</p><a href="'+escapeHtml(work.url)+'" target="_blank" rel="noopener noreferrer">수업 게시글 보기 ↗</a></figcaption></figure>').join('')+'</div><p class="skill-source-note">수업 게시글은 네이버 카페 로그인·가입이 필요할 수 있습니다.</p>';
 }
-function openProject(id,button){
-  const p=byId.get(id);if(!p)return;
-  clearTimeout(dialogCloseTimer);dialog.classList.remove('is-closing');
-  if(!dialog.open)opener=button||document.activeElement;
-  dialogContent.innerHTML='<p class="dialog-kicker">'+escapeHtml(p.type)+'</p><h2 id="dialog-title" class="dialog-title">'+escapeHtml(p.title)+'</h2><p class="dialog-intro">'+escapeHtml(p.intro)+'</p>'+imageHtml(p,'dialog-image')+'<dl class="dialog-meta"><div><dt>기간 / 상태</dt><dd>'+escapeHtml(p.date)+'</dd></div><div><dt>나의 역할</dt><dd>'+escapeHtml(p.role)+'</dd></div><div><dt>기술 / 분야</dt><dd>'+escapeHtml(p.stack)+'</dd></div></dl><section class="dialog-section"><h3>기획 의도</h3><p>'+escapeHtml(p.goal)+'</p></section><section class="dialog-section"><h3>내가 맡은 일</h3><ul>'+p.contributions.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section><section class="dialog-section"><h3>결과와 현재 상태</h3><p>'+escapeHtml(p.result)+'</p></section><section class="dialog-section"><h3>협업과 기여 범위</h3><p>'+escapeHtml(p.boundary)+'</p></section><div class="dialog-links">'+p.links.map(link=>'<a class="pixel-button" href="'+escapeHtml(link.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(link.label)+'</a>').join('')+'</div>';
-  if(p.playNotice)dialogContent.querySelector('.dialog-intro').insertAdjacentHTML('afterend','<aside class="play-notice"><strong>플레이 안내</strong><p>'+escapeHtml(p.playNotice)+'</p></aside>');
-  dialogContent.insertAdjacentHTML('beforeend',projectResources(id));
-  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;document.getElementById('dialog-close').focus();
+function externalLink(url, label, css = '') {
+  return `<a class="${css}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>`;
 }
+
+function renderImplementation(implementation) {
+  const context = implementation.context ? `<p class="code-context">${escapeHtml(implementation.context)}</p>` : '';
+  const cases = implementation.cases.map((example, index) => {
+    const steps = example.steps.map(step => {
+      const lines = step.start === step.end ? `L${step.start}` : `L${step.start}–${step.end}`;
+      const snippet = step.code ? `<pre><code>${escapeHtml(step.code)}</code></pre>` : '';
+      return `<li><h4>${escapeHtml(step.title)}</h4>
+        <p>${escapeHtml(step.body)}</p>${snippet}
+        ${externalLink(step.url, step.file+' · '+lines, 'source-link')}</li>`;
+    }).join('');
+    return `<details class="code-case" ${index === 0 ? 'open' : ''}>
+      <summary>${escapeHtml(example.title)}</summary>
+      <ol class="code-flow">${steps}</ol></details>`;
+  }).join('');
+  return context + cases;
+}
+
+function projectViews(implementation) {
+  const label = implementation.label || '구현 코드';
+  return `<div class="project-views" role="group" aria-label="프로젝트 상세 보기">
+    <button type="button" data-view="overview" aria-pressed="true" aria-controls="project-overview">개요 · 내 역할</button>
+    <button type="button" data-view="implementation" aria-pressed="false" aria-controls="project-implementation">${escapeHtml(label)}</button>
+    ${externalLink(implementation.repository, 'GitHub 저장소', 'repo-link')}</div>`;
+}
+
+function openProject(id, button) {
+  const p = byId.get(id);
+  if (!p) return;
+  clearTimeout(dialogCloseTimer);
+  dialog.classList.remove('is-closing');
+  if (!dialog.open) opener = button || document.activeElement;
+  document.getElementById('dialog-caption').textContent='프로젝트 상세';
+  const work = data.implementations[id];
+  const links = p.links.filter(link => link.url !== work?.repository);
+  const notice = p.playNotice ? `<aside class="play-notice"><strong>플레이 안내</strong><p>${escapeHtml(p.playNotice)}</p></aside>` : '';
+  const personal = p.myWork ? `<p class="personal-work">${escapeHtml(p.myWork)}</p>` : '';
+  dialogContent.innerHTML = `
+    <p class="dialog-kicker">${escapeHtml(p.type)}</p>
+    <h2 id="dialog-title" class="dialog-title">${escapeHtml(p.title)}</h2>
+    <p class="dialog-intro">${escapeHtml(p.intro)}</p>
+    ${work ? projectViews(work) : ''}
+    <div id="project-overview">
+      <section class="dialog-section personal-section"><h3>내가 맡은 일</h3>${personal}
+        ${roleLine(p)}<ul>${p.contributions.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul>
+        ${p.type === 'TEAM PROJECT' ? `<p class="team-scope"><strong>팀과의 분담</strong> ${escapeHtml(p.boundary)}</p>` : ''}</section>
+      ${notice}${imageHtml(p,'dialog-image')}
+      <dl class="dialog-meta"><div><dt>기간 / 상태</dt><dd>${escapeHtml(p.date)}</dd></div><div><dt>기술 / 분야</dt><dd>${escapeHtml(p.stack)}</dd></div></dl>
+      <section class="dialog-section"><h3>기획 의도</h3><p>${escapeHtml(p.goal)}</p></section>
+      <section class="dialog-section"><h3>결과와 현재 상태</h3><p>${escapeHtml(p.result)}</p>
+        ${p.type === 'TEAM PROJECT' ? '' : `<p>${escapeHtml(p.boundary)}</p>`}</section>
+      <div class="dialog-links">${links.map(link=>externalLink(link.url,link.label,'pixel-button')).join('')}</div>
+      ${projectResources(id)}
+    </div>
+    ${work ? `<section id="project-implementation" aria-label="${escapeHtml(work.label || '구현 코드')}" hidden>${renderImplementation(work)}</section>` : ''}`;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  document.getElementById('dialog-close').focus();
+}
+
+dialogContent.addEventListener('click', event => {
+  const choice = event.target.closest('button[data-view]');
+  if (!choice) return;
+  for (const button of dialogContent.querySelectorAll('button[data-view]')) {
+    const selected = button === choice;
+    button.setAttribute('aria-pressed', String(selected));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+  }
+});
 document.addEventListener('click',event=>{const button=event.target.closest('[data-project]');if(button)openProject(button.dataset.project,button)});
 document.addEventListener('click',event=>{const button=event.target.closest('[data-skill]');if(button)openSkills(button.dataset.skill,button)});
 document.getElementById('skills-guide').addEventListener('click',event=>openSkills(null,event.currentTarget));
