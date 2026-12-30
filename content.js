@@ -126,7 +126,7 @@ window.PORTFOLIO = {
       {kind:'document',title:'초기 구상 — 지구-164991 v0.4',format:'DOCX · 1.5 MB',note:'프로젝트 정식 시작 이전의 원안입니다. 현재 기획과 내용·범위가 다릅니다.',url:'assets/docs/earth-164991-blueprint-awakeners-main-plan-v0.4.docx'}
     ],
     'dob': [
-      {kind:'document',title:'메인 기획서',format:'GitHub · 팀 자료',note:'진행 중인 게임의 규칙과 기획 범위를 정리한 팀 문서입니다.',url:'https://github.com/SongYeChan1024/Project_DOB/blob/main/Docs/기획/MainPlanning.md'}
+      {kind:'document',title:'메인 기획서',format:'GitHub · 팀 자료',note:'진행 중인 게임의 규칙과 기획 범위를 정리한 팀 문서입니다.',url:'https://github.com/SongYeChan1024/Project_DOB/blob/main/Docs/기획/메인기획서.md'}
     ],
     'after-seconds': [
       {kind:'document',title:'After Seconds 메인 기획서',format:'GitHub',note:'위치 교환·잠입·층별 진행의 기준을 정리한 기획 원문입니다.',url:'https://github.com/SongYeChan1024/After_Seconds/blob/main/Docs/AfterSeconds_메인기획서.md'}
